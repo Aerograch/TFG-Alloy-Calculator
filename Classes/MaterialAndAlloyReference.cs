@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Classes
 {
-    public enum TFGMaterial
+    public enum TFGMaterialEnum
     {
         Copper,
         Tin,
@@ -31,284 +31,284 @@ namespace Classes
         Brass,
         SterlingSilver
     }
-    public static class MaterialDatabase
+    public static class TFGMaterialDatabase
     {
-        public static Dictionary<TFGMaterial, Material> materialsAndAlloys = new Dictionary<TFGMaterial, Material>()
+        public static Dictionary<TFGMaterialEnum, TFGMaterial> materialsAndAlloys = new Dictionary<TFGMaterialEnum, TFGMaterial>()
         {
             {
-                TFGMaterial.Copper,
-                new Material("Copper",
+                TFGMaterialEnum.Copper,
+                new TFGMaterial("Copper",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 4),
-                    TFGMaterial.Copper)
+                    TFGMaterialEnum.Copper)
             },
             {
-                TFGMaterial.Tin,
-                new Material("Tin",
+                TFGMaterialEnum.Tin,
+                new TFGMaterial("Tin",
                     new TFGTemperature(TFGTemperatureEnum.VeryHot, 0),
-                    TFGMaterial.Tin)
+                    TFGMaterialEnum.Tin)
             },
             {
-                TFGMaterial.Gold,
-                new Material("Gold",
+                TFGMaterialEnum.Gold,
+                new TFGMaterial("Gold",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 3),
-                    TFGMaterial.Gold)
+                    TFGMaterialEnum.Gold)
             },
             {
-                TFGMaterial.Silver,
-                new Material("Silver",
+                TFGMaterialEnum.Silver,
+                new TFGMaterial("Silver",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 0),
-                    TFGMaterial.Silver)
+                    TFGMaterialEnum.Silver)
             },
             {
-                TFGMaterial.Zinc,
-                new Material("Zinc",
+                TFGMaterialEnum.Zinc,
+                new TFGMaterial("Zinc",
                     new TFGTemperature(TFGTemperatureEnum.VeryHot, 3),
-                    TFGMaterial.Zinc)
+                    TFGMaterialEnum.Zinc)
             },
             {
-                TFGMaterial.Nickel,
-                new Material("Nickel",
+                TFGMaterialEnum.Nickel,
+                new TFGMaterial("Nickel",
                     new TFGTemperature(TFGTemperatureEnum.White, 2),
-                    TFGMaterial.Nickel)
+                    TFGMaterialEnum.Nickel)
             },
             {
-                TFGMaterial.Lead,
-                new Material("Lead",
+                TFGMaterialEnum.Lead,
+                new TFGMaterial("Lead",
                     new TFGTemperature(TFGTemperatureEnum.VeryHot, 2),
-                    TFGMaterial.Lead)
+                    TFGMaterialEnum.Lead)
             },
             {
-                TFGMaterial.Bismuth,
-                new Material("Bismuth",
+                TFGMaterialEnum.Bismuth,
+                new TFGMaterial("Bismuth",
                     new TFGTemperature(TFGTemperatureEnum.VeryHot, 1),
-                    TFGMaterial.Bismuth)
+                    TFGMaterialEnum.Bismuth)
             },
             {
-                TFGMaterial.CastIron,
-                new Material("Cast Iron",
+                TFGMaterialEnum.CastIron,
+                new TFGMaterial("Cast Iron",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.CastIron)
+                    TFGMaterialEnum.CastIron)
             },
             {
-                TFGMaterial.WroughtIron,
-                new Material("Wrought Iron",
+                TFGMaterialEnum.WroughtIron,
+                new TFGMaterial("Wrought Iron",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.WroughtIron)
+                    TFGMaterialEnum.WroughtIron)
             },
             {
-                TFGMaterial.PigIron,
-                new Material("Pig Iron",
+                TFGMaterialEnum.PigIron,
+                new TFGMaterial("Pig Iron",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.PigIron)
+                    TFGMaterialEnum.PigIron)
             },
             {
-                TFGMaterial.Steel,
-                new Material("Steel",
+                TFGMaterialEnum.Steel,
+                new TFGMaterial("Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.Steel)
+                    TFGMaterialEnum.Steel)
             },
             {
-                TFGMaterial.SteelWeak,
+                TFGMaterialEnum.SteelWeak,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Steel, (0.5f, 0.7f) },
-                        { TFGMaterial.Nickel, (0.15f, 0.25f) },
-                        { TFGMaterial.BlackBronze, (0.15f, 0.25f)}
+                        { TFGMaterialEnum.Steel, (0.5f, 0.7f) },
+                        { TFGMaterialEnum.Nickel, (0.15f, 0.25f) },
+                        { TFGMaterialEnum.BlackBronze, (0.15f, 0.25f)}
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Steel, 0.5f },
-                        { TFGMaterial.Nickel, 0.25f },
-                        { TFGMaterial.BlackBronze, 0.25f }
+                        { TFGMaterialEnum.Steel, 0.5f },
+                        { TFGMaterialEnum.Nickel, 0.25f },
+                        { TFGMaterialEnum.BlackBronze, 0.25f }
                     }),
                     "Weak Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.SteelWeak)
+                    TFGMaterialEnum.SteelWeak)
             },
             {
-                TFGMaterial.BlackSteel,
+                TFGMaterialEnum.BlackSteel,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.SteelWeak, (0.5f, 0.5f) },
-                        { TFGMaterial.PigIron, (0.5f, 0.5f) }
+                        { TFGMaterialEnum.SteelWeak, (0.5f, 0.5f) },
+                        { TFGMaterialEnum.PigIron, (0.5f, 0.5f) }
                     }, isSmithing: true),
                     "Black Steel",
                     new TFGTemperature(TFGTemperatureEnum.White, 4),
-                    TFGMaterial.BlackSteel)
+                    TFGMaterialEnum.BlackSteel)
             },
             {
-                TFGMaterial.RedSteel,
+                TFGMaterialEnum.RedSteel,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.RedSteelWeak, (0.5f, 0.5f) },
-                        { TFGMaterial.BlackSteel, (0.5f, 0.5f) }
+                        { TFGMaterialEnum.RedSteelWeak, (0.5f, 0.5f) },
+                        { TFGMaterialEnum.BlackSteel, (0.5f, 0.5f) }
                     }, isSmithing: true),
                     "Red Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.RedSteel)
+                    TFGMaterialEnum.RedSteel)
             },
             {
-                TFGMaterial.RedSteelWeak,
+                TFGMaterialEnum.RedSteelWeak,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.BlackSteel, (0.5f, 0.55f) },
-                        { TFGMaterial.Steel, (0.2f, 0.25f) },
-                        { TFGMaterial.Brass, (0.1f, 0.15f) },
-                        { TFGMaterial.RoseGold, (0.1f, 0.15f) }
+                        { TFGMaterialEnum.BlackSteel, (0.5f, 0.55f) },
+                        { TFGMaterialEnum.Steel, (0.2f, 0.25f) },
+                        { TFGMaterialEnum.Brass, (0.1f, 0.15f) },
+                        { TFGMaterialEnum.RoseGold, (0.1f, 0.15f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.BlackSteel, 0.5f },
-                        { TFGMaterial.Steel, 0.2f },
-                        { TFGMaterial.Brass, 0.15f },
-                        { TFGMaterial.RoseGold, 0.15f }
+                        { TFGMaterialEnum.BlackSteel, 0.5f },
+                        { TFGMaterialEnum.Steel, 0.2f },
+                        { TFGMaterialEnum.Brass, 0.15f },
+                        { TFGMaterialEnum.RoseGold, 0.15f }
                     }),
                     "Weak Red Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.RedSteelWeak)
+                    TFGMaterialEnum.RedSteelWeak)
             },
             {
-                TFGMaterial.BlueSteel,
+                TFGMaterialEnum.BlueSteel,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.BlueSteelWeak, (0.5f, 0.5f) },
-                        { TFGMaterial.BlackSteel, (0.5f, 0.5f) }
+                        { TFGMaterialEnum.BlueSteelWeak, (0.5f, 0.5f) },
+                        { TFGMaterialEnum.BlackSteel, (0.5f, 0.5f) }
                     }, isSmithing: true),
                     "Blue Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.BlueSteel)
+                    TFGMaterialEnum.BlueSteel)
             },
             {
-                TFGMaterial.BlueSteelWeak,
+                TFGMaterialEnum.BlueSteelWeak,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.BlackSteel, (0.5f, 0.55f) },
-                        { TFGMaterial.Steel, (0.2f, 0.25f) },
-                        { TFGMaterial.SterlingSilver, (0.1f, 0.15f) },
-                        { TFGMaterial.BismuthBronze, (0.1f, 0.15f) }
+                        { TFGMaterialEnum.BlackSteel, (0.5f, 0.55f) },
+                        { TFGMaterialEnum.Steel, (0.2f, 0.25f) },
+                        { TFGMaterialEnum.SterlingSilver, (0.1f, 0.15f) },
+                        { TFGMaterialEnum.BismuthBronze, (0.1f, 0.15f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.BlackSteel, 0.5f },
-                        { TFGMaterial.Steel, 0.2f },
-                        { TFGMaterial.SterlingSilver, 0.15f },
-                        { TFGMaterial.BismuthBronze, 0.15f }
+                        { TFGMaterialEnum.BlackSteel, 0.5f },
+                        { TFGMaterialEnum.Steel, 0.2f },
+                        { TFGMaterialEnum.SterlingSilver, 0.15f },
+                        { TFGMaterialEnum.BismuthBronze, 0.15f }
                     }),
                     "Weak Blue Steel",
                     new TFGTemperature(TFGTemperatureEnum.BrilliantWhite, 0),
-                    TFGMaterial.RedSteelWeak)
+                    TFGMaterialEnum.RedSteelWeak)
             },
             {
-                TFGMaterial.Bronze,
+                TFGMaterialEnum.Bronze,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Copper, (0.7f, 0.8f) },
-                        { TFGMaterial.Tin, (0.2f, 0.3f) }
+                        { TFGMaterialEnum.Copper, (0.7f, 0.8f) },
+                        { TFGMaterialEnum.Tin, (0.2f, 0.3f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Copper, 0.75f },
-                        { TFGMaterial.Tin, 0.25f }
+                        { TFGMaterialEnum.Copper, 0.75f },
+                        { TFGMaterialEnum.Tin, 0.25f }
                     }),
                     "Bronze",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 0),
-                    TFGMaterial.Bronze)
+                    TFGMaterialEnum.Bronze)
             },
             {
-                TFGMaterial.BlackBronze, 
+                TFGMaterialEnum.BlackBronze, 
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Copper, (0.5f, 0.7f) },
-                        { TFGMaterial.Silver, (0.1f, 0.25f) },
-                        { TFGMaterial.Gold, (0.1f, 0.25f) }
+                        { TFGMaterialEnum.Copper, (0.5f, 0.7f) },
+                        { TFGMaterialEnum.Silver, (0.1f, 0.25f) },
+                        { TFGMaterialEnum.Gold, (0.1f, 0.25f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Copper, 0.5f },
-                        { TFGMaterial.Silver, 0.25f },
-                        { TFGMaterial.Gold, 0.25f }
+                        { TFGMaterialEnum.Copper, 0.5f },
+                        { TFGMaterialEnum.Silver, 0.25f },
+                        { TFGMaterialEnum.Gold, 0.25f }
                     }),
                     "Black Bronze",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 4),
-                    TFGMaterial.BlackBronze)
+                    TFGMaterialEnum.BlackBronze)
             },
             {
-                TFGMaterial.BismuthBronze,
+                TFGMaterialEnum.BismuthBronze,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Copper, (0.5f, 0.65f) },
-                        { TFGMaterial.Zinc, (0.20f, 0.30f) },
-                        { TFGMaterial.Bismuth, (0.1f, 0.2f) }
+                        { TFGMaterialEnum.Copper, (0.5f, 0.65f) },
+                        { TFGMaterialEnum.Zinc, (0.20f, 0.30f) },
+                        { TFGMaterialEnum.Bismuth, (0.1f, 0.2f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Copper, 0.5f },
-                        { TFGMaterial.Zinc, 0.30f },
-                        { TFGMaterial.Bismuth, 0.2f }
+                        { TFGMaterialEnum.Copper, 0.5f },
+                        { TFGMaterialEnum.Zinc, 0.30f },
+                        { TFGMaterialEnum.Bismuth, 0.2f }
                     }),
                     "Bismuth Bronze",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 1),
-                    TFGMaterial.BismuthBronze)
+                    TFGMaterialEnum.BismuthBronze)
             },
             {
-                TFGMaterial.RoseGold,
+                TFGMaterialEnum.RoseGold,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Gold, (0.7f, 0.85f) },
-                        { TFGMaterial.Copper, (0.15f, 0.3f) }
+                        { TFGMaterialEnum.Gold, (0.7f, 0.85f) },
+                        { TFGMaterialEnum.Copper, (0.15f, 0.3f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Gold, 0.7f },
-                        { TFGMaterial.Copper, 0.3f }
+                        { TFGMaterialEnum.Gold, 0.7f },
+                        { TFGMaterialEnum.Copper, 0.3f }
                     }),
                     "Rose Gold",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 0),
-                    TFGMaterial.RoseGold)
+                    TFGMaterialEnum.RoseGold)
             },
             {
-                TFGMaterial.Brass,
+                TFGMaterialEnum.Brass,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Copper, (0.7f, 0.8f) },
-                        { TFGMaterial.Zinc, (0.2f, 0.3f) }
+                        { TFGMaterialEnum.Copper, (0.7f, 0.8f) },
+                        { TFGMaterialEnum.Zinc, (0.2f, 0.3f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Copper, 0.75f },
-                        { TFGMaterial.Zinc, 0.25f }
+                        { TFGMaterialEnum.Copper, 0.75f },
+                        { TFGMaterialEnum.Zinc, 0.25f }
                     }),
                     "Brass",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 0),
-                    TFGMaterial.Brass)
+                    TFGMaterialEnum.Brass)
             },
             {
-                TFGMaterial.SterlingSilver,
+                TFGMaterialEnum.SterlingSilver,
                 new Alloy(new MaterialComposition(
-                    new Dictionary<TFGMaterial, (float, float)>()
+                    new Dictionary<TFGMaterialEnum, (float, float)>()
                     {
-                        { TFGMaterial.Silver, (0.6f, 0.8f) },
-                        { TFGMaterial.Copper, (0.2f, 0.4f) }
+                        { TFGMaterialEnum.Silver, (0.6f, 0.8f) },
+                        { TFGMaterialEnum.Copper, (0.2f, 0.4f) }
                     },
-                    new Dictionary<TFGMaterial, float>()
+                    new Dictionary<TFGMaterialEnum, float>()
                     {
-                        { TFGMaterial.Silver, 0.8f },
-                        { TFGMaterial.Copper, 0.2f }
+                        { TFGMaterialEnum.Silver, 0.8f },
+                        { TFGMaterialEnum.Copper, 0.2f }
                     }),
                     "Sterling Silver",
                     new TFGTemperature(TFGTemperatureEnum.Orange, 0),
-                    TFGMaterial.SterlingSilver)
+                    TFGMaterialEnum.SterlingSilver)
             }
         };
     }

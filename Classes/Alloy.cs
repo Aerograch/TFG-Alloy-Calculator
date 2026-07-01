@@ -5,11 +5,11 @@ using System.Xml.Linq;
 
 namespace Classes
 {
-    public class Alloy : Material, ICloneable
+    public class Alloy : TFGMaterial, ICloneable
     {
         protected MaterialComposition composition;
 
-        internal Alloy(MaterialComposition composition, string name, TFGTemperature meltingPoint, TFGMaterial materialID) : base(name, meltingPoint, materialID)
+        internal Alloy(MaterialComposition composition, string name, TFGTemperature meltingPoint, TFGMaterialEnum materialID) : base(name, meltingPoint, materialID)
         {
             this.composition = composition;
         }

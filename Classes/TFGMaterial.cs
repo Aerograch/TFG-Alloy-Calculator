@@ -1,12 +1,12 @@
 ﻿namespace Classes
 {
-    public class Material : ICloneable
+    public class TFGMaterial : ICloneable
     {
         protected string name = "";
         protected TFGTemperature meltingPoint;
-        protected TFGMaterial materialID;
+        protected TFGMaterialEnum materialID;
 
-        internal Material(string name, TFGTemperature meltingPoint, TFGMaterial materialID)
+        internal TFGMaterial(string name, TFGTemperature meltingPoint, TFGMaterialEnum materialID)
         {
             this.name = name;
             this.meltingPoint = meltingPoint;
@@ -15,10 +15,11 @@
 
         public string Name { get { return name; } }
         public TFGTemperature MeltingPoint { get { return meltingPoint; } }
+        public TFGMaterialEnum MaterialID { get => materialID; }
 
         public virtual object Clone()
         {
-            return new Material(name, meltingPoint, materialID);
+            return new TFGMaterial(name, meltingPoint, materialID);
         }
     }
 }
